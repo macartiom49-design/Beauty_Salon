@@ -186,6 +186,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="conexiune.exemplu.config" />
+    <None Include="conexiune.config" Condition="Exists('conexiune.config')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Imagini\clienti.jpg">

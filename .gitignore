@@ -7,3 +7,6 @@ obj/
 
 # NuGet (pachetele se restaureaza automat)
 packages/
+
+# Conexiunea la baza de date (contine parola)
+conexiune.config

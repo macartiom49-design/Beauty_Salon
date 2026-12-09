@@ -11,7 +11,9 @@ Aplicație Windows Forms (C#, .NET Framework 4.8) pentru gestionarea unui salon 
 - Căutare în fiecare tabel și validarea datelor introduse.
 
 ## Pornire
-1. MySQL rulează local cu baza de date `Beauty` (conexiunea se găsește în `Beauty_Salon/Database.cs`).
+1. MySQL rulează local cu baza de date `Beauty`.
+   Copiază `Beauty_Salon/conexiune.exemplu.config` ca `Beauty_Salon/conexiune.config` și scrie parola ta MySQL.
+   Fișierul `conexiune.config` nu se urcă pe GitHub, ca parola să rămână privată.
 2. Deschide `Beauty_Salon.sln` în Visual Studio și pornește proiectul (pachetele NuGet se restaurează automat).
 3. La prima pornire se creează automat tabelul `Utilizator` cu contul implicit:
    - utilizator: `admin`
