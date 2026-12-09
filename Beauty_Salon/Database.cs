@@ -11,7 +11,6 @@ namespace Beauty_Salon
     {
         private string connectionString =
             "server=localhost;database=Beauty;uid=root;pwd=PAROLA_TA;";
-        //itextshark install pt export pdf
         public MySqlConnection GetConnection()
         {
             return new MySqlConnection(connectionString);

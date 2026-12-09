@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Beauty_Salon
@@ -16,7 +13,26 @@ namespace Beauty_Salon
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            // Login -> Dashboard. La "Deconectare" se revine la pagina de login.
+            while (true)
+            {
+                using (FormLogin login = new FormLogin())
+                {
+                    if (login.ShowDialog() != DialogResult.OK)
+                    {
+                        return;
+                    }
+                }
+
+                FormDashboard dashboard = new FormDashboard();
+                Application.Run(dashboard);
+
+                if (!dashboard.Deconectat)
+                {
+                    return;
+                }
+            }
         }
     }
 }

@@ -116,6 +116,8 @@ namespace Beauty_Salon
 
         private void FormPlata_Load(object sender, EventArgs e)
         {
+            Tema.Aplica(this, "plati.jpg");
+
             IncarcaProgramari();
 
             cmbMetoda.Items.AddRange(new object[] { "Card", "Numerar", "Transfer bancar" });

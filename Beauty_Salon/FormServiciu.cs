@@ -62,6 +62,8 @@ namespace Beauty_Salon
 
         private void FormServiciu_Load(object sender, EventArgs e)
         {
+            Tema.Aplica(this, "servicii.jpg");
+
             AfiseazaServicii();
 
             dgvServicii.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -204,7 +206,9 @@ namespace Beauty_Salon
                 txtDescriere.Text = rand.Cells["Descriere"].Value.ToString();
                 txtPret.Text = rand.Cells["Pret"].Value.ToString();
 
-                nudDurata.Value = Convert.ToDecimal(rand.Cells["DurataMinute"].Value);
+                // durata din baza de date poate iesi din limitele controlului
+                decimal durata = Convert.ToDecimal(rand.Cells["DurataMinute"].Value);
+                nudDurata.Value = Math.Min(nudDurata.Maximum, Math.Max(nudDurata.Minimum, durata));
 
                 chkActiv.Checked = Convert.ToBoolean(rand.Cells["Activ"].Value);
             }

@@ -109,7 +109,7 @@ namespace Beauty_Salon
 
                     DataTable specialisti = new DataTable();
                     new MySqlDataAdapter(
-                        "SELECT ID_Specialist, CONCAT(Nume, ' ', Prenume) AS Text FROM Specialist ORDER BY Nume, Prenume",
+                        "SELECT ID_Specialist, Activ, CONCAT(Nume, ' ', Prenume) AS Text FROM Specialist ORDER BY Nume, Prenume",
                         conn).Fill(specialisti);
 
                     cmbSpecialist.DataSource = specialisti;
@@ -118,7 +118,7 @@ namespace Beauty_Salon
 
                     DataTable servicii = new DataTable();
                     new MySqlDataAdapter(
-                        "SELECT ID_Serviciu, Denumire AS Text FROM TipServiciu ORDER BY Denumire",
+                        "SELECT ID_Serviciu, Activ, DurataMinute, Denumire AS Text FROM TipServiciu ORDER BY Denumire",
                         conn).Fill(servicii);
 
                     cmbServiciu.DataSource = servicii;
@@ -134,6 +134,8 @@ namespace Beauty_Salon
 
         private void Formprogramare_Load(object sender, EventArgs e)
         {
+            Tema.Aplica(this, "programari.jpg");
+
             IncarcaListe();
 
             cmbStatus.Items.AddRange(new object[] { "In asteptare", "Confirmata", "Finalizata", "Anulata" });
@@ -184,6 +186,20 @@ namespace Beauty_Salon
                 errors += "Data programarii nu poate fi in trecut!\n";
             }
 
+            // La o programare noua nu se pot alege specialisti sau servicii inactive
+            if (idCurent == 0)
+            {
+                if (EsteInactiv(cmbSpecialist))
+                {
+                    errors += "Specialistul selectat nu mai este activ!\n";
+                }
+
+                if (EsteInactiv(cmbServiciu))
+                {
+                    errors += "Serviciul selectat nu mai este activ!\n";
+                }
+            }
+
             if (txtObservatii.Text.Trim().Length > 500)
             {
                 errors += "Observatiile pot contine maximum 500 de caractere!\n";
@@ -210,7 +226,22 @@ namespace Beauty_Salon
             return true;
         }
 
-        // Ora programarii trebuie sa fie in programul salonului (daca este setat)
+        private bool EsteInactiv(ComboBox cmb)
+        {
+            DataRowView rand = cmb.SelectedItem as DataRowView;
+
+            return rand != null && !Convert.ToBoolean(rand["Activ"]);
+        }
+
+        // Durata serviciului selectat (in minute)
+        private int DurataServiciu()
+        {
+            DataRowView rand = cmbServiciu.SelectedItem as DataRowView;
+
+            return rand == null ? 0 : Convert.ToInt32(rand["DurataMinute"]);
+        }
+
+        // Programarea (inceput + durata serviciului) trebuie sa fie in programul salonului
         private string VerificaProgramul()
         {
             try
@@ -219,7 +250,7 @@ namespace Beauty_Salon
                 {
                     conn.Open();
 
-                    string query = "SELECT OraDeschidere, OraInchidere FROM InformatieSalon LIMIT 1";
+                    string query = "SELECT OraDeschidere, OraInchidere FROM InformatieSalon ORDER BY ID_Informatie LIMIT 1";
 
                     MySqlCommand cmd = new MySqlCommand(query, conn);
 
@@ -230,10 +261,11 @@ namespace Beauty_Salon
                             TimeSpan deschidere = (TimeSpan)reader["OraDeschidere"];
                             TimeSpan inchidere = (TimeSpan)reader["OraInchidere"];
                             TimeSpan ora = OraSelectata();
+                            TimeSpan sfarsit = ora.Add(TimeSpan.FromMinutes(DurataServiciu()));
 
-                            if (ora < deschidere || ora >= inchidere)
+                            if (ora < deschidere || sfarsit > inchidere)
                             {
-                                return "Ora trebuie sa fie in programul salonului ("
+                                return "Programarea (ora + durata serviciului) trebuie sa fie in programul salonului ("
                                     + deschidere.ToString(@"hh\:mm") + " - "
                                     + inchidere.ToString(@"hh\:mm") + ")!\n";
                             }

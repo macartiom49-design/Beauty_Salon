@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -73,69 +72,10 @@ namespace Beauty_Salon
             string telefon = txtTelefon.Text.Trim();
             string email = txtEmail.Text.Trim();
 
-            // Validare nume
-            if (nume.Length < 2)
-            {
-                errors += "Numele trebuie sa contina minimum 2 caractere!\n";
-            }
-
-            // Validare prenume
-            if (prenume.Length < 2)
-            {
-                errors += "Prenumele trebuie sa contina minimum 2 caractere!\n";
-            }
-
-            // Validare telefon
-            int nrCifre = 0;
-
-            if (telefon == "")
-            {
-                errors += "Telefonul este obligatoriu!\n";
-            }
-            else
-            {
-                for (int i = 0; i < telefon.Length; i++)
-                {
-                    if (Char.IsDigit(telefon[i]))
-                    {
-                        nrCifre++;
-                    }
-                    else if (telefon[i] != '+' && telefon[i] != ' ' &&
-                             telefon[i] != '-' && telefon[i] != '(' &&
-                             telefon[i] != ')')
-                    {
-                        errors += "Telefonul contine caractere nepermise!\n";
-                        break;
-                    }
-                }
-
-                if (nrCifre < 7 || nrCifre > 15)
-                {
-                    errors += "Telefonul trebuie sa contina intre 7 si 15 cifre!\n";
-                }
-            }
-
-            // Validare email
-            if (email == "")
-            {
-                errors += "Emailul este obligatoriu!\n";
-            }
-            else
-            {
-                try
-                {
-                    MailAddress verificare = new MailAddress(email);
-
-                    if (verificare.Address != email)
-                    {
-                        errors += "Emailul nu este valid!\n";
-                    }
-                }
-                catch
-                {
-                    errors += "Emailul nu este valid!\n";
-                }
-            }
+            errors += Validare.Nume(nume, "Numele");
+            errors += Validare.Nume(prenume, "Prenumele");
+            errors += Validare.Telefon(telefon);
+            errors += Validare.Email(email, true);
 
             if (errors != "")
             {
@@ -153,6 +93,8 @@ namespace Beauty_Salon
         }
         private void FormClient_Load(object sender, EventArgs e)
         {
+            Tema.Aplica(this, "clienti.jpg");
+
             AfiseazaClienti();
 
             dgvClienti.SelectionMode = DataGridViewSelectionMode.FullRowSelect;

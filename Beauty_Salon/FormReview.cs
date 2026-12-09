@@ -116,6 +116,8 @@ namespace Beauty_Salon
 
         private void FormReview_Load(object sender, EventArgs e)
         {
+            Tema.Aplica(this, "reviewuri.jpg");
+
             IncarcaProgramari();
 
             AfiseazaReviewuri();
